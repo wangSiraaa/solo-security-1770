@@ -94,3 +94,33 @@ python3 tests/test_end_to_end.py
 
 所有数值经 `tests/test_lp_core.py` 的 2000 个随机可行 LP（可行性、目标值与解严格
 一致、随机可行点最优性）与顶点/范围交叉一致性校验。
+
+## 七、馆际保价票盘点（同一套光路教具的第二用途）
+
+把分帧/重组/清单教具直接用作**馆际保价票盘点**。各站只有本站连续序号、没有通用钟；
+跨站一致性只靠事件引用（收票→出票、转寄→本站入账）来追。代码在 `src/insured/`。
+
+| 盘点规则 | 落点 |
+| --- | --- |
+| 每站连续账簿、本地序号；窗口递目录/验件仍可同簿办理 | `journal.py`（`issue/receive/forward/misc`，append 强制 1..n 连续） |
+| 帧实际拼齐且与清单字节对上才登一次入账；重传同件不增记 | `simulator.py` 复用 `framing.py` 的 CRC32 重组 + SHA256 清单，产出 `FrameEvidence` |
+| 已收票拆不开地整包转寄，新出票引用上一笔入账 | `LedgerEvent.based_on_receipt`，`audit.py` 校验同票同值且引用本站入账 |
+| 纳入一笔带本站全部先前事件；纳入收票带对应出票及前因 | `audit.py` 前缀闭包 R1 + 引用闭包 R2（worklist 求最小闭集） |
+| 未被条件迫使的后来动作不入本期；晚到追加不自动变今天结存 | 闭包只取被 R1/R2 迫使的点；`run_insured_audit.py` 重跑稳定性断言 |
+| 缺页/验件不符/依赖成环 → 待核，缺证不当零在途 | `audit.py` 的 `missing_page / receipt_mismatch / dependency_cycle` |
+| 承保柜另机按发站到站管在途保额，只吃核账员盘点 | `underwriter.py`：待核不签；正数在途无有效保约→待核保约，不按无限额；超额列票号 |
+
+案例（`tools/build_insured_cases.py` 落盘到 `inputs/insured_cases/`）：
+
+- `east_west_p_first` / `east_west_q_first`：东站先寄 p(值4) 后寄 q(值3)，点名
+  `EAST#2`、`WEST#1`。同一本最初账页，仅真实帧让 q 先到齐：p 先到时在途是 q(值3)，
+  限额 3 够用、承保联签发；q 先到时第一笔变成收 q、盘里留 p(值4)，原保额不够、扣单。
+  把该段限额改成 2 时两种顺序都须扣单（报告内 `underwriting_limit2_demo`）。
+- `relay_abc`：三站接力，只点末站 `C#1`，闭包即前追 A/B 两段实际收发；B→C 段
+  r2(值10) 已交运未到齐，超该段限额 8，柜上明确给出“哪一笔超了哪份保约”。
+- `window_service`：窗口 misc 业务与保价票同簿，前缀闭包必须随序号带上。
+
+产物：`outputs/insured/ledger_*.json`（账簿+帧凭据，晚到记录打 `late_appended`）、
+`inventory_*.json`（纳入点/各站截号/在途票出票凭据链/已核连续前缀/待核）、
+`underwriting.json`（承保决定与限额=2 反事实）、`audit_report.txt`（人类可读盘点单）。
+自测见 `tests/test_insured_audit.py`（九项，含三类待核、无保约、重传、晚到、最小闭包）。

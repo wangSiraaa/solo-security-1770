@@ -1,0 +1,73 @@
+{
+  "case": "east_west_q_first",
+  "named_points": [
+    "EAST#2",
+    "WEST#1"
+  ],
+  "included_points": [
+    "EAST#1",
+    "EAST#2",
+    "WEST#1"
+  ],
+  "cutoff_by_station": {
+    "EAST": 2,
+    "WEST": 1
+  },
+  "clean": true,
+  "pending": [],
+  "in_transit": [
+    {
+      "ticket": "p",
+      "route": "EAST->WEST",
+      "value": 4,
+      "summary": "东站保价票 p",
+      "manifest_sha256": "dcf30b81c207da24478ad4c2199910391369da4e7a4c1478fb151f7792bbd15e",
+      "credential_chain": [
+        "EAST#1"
+      ],
+      "issue_credential": "EAST#1",
+      "open_handoff": "EAST#1"
+    }
+  ],
+  "verified_receipts": [
+    {
+      "point": "WEST#1",
+      "ticket": "q",
+      "route": "EAST->WEST",
+      "src_event": "EAST#2",
+      "retransmissions": 1,
+      "fragment_count": 4
+    }
+  ],
+  "verified_prefix_by_route": {
+    "EAST->WEST": {
+      "prefix_len": 0,
+      "verified_tickets": [],
+      "next_expected_ticket": "p",
+      "route_handoff_count": 2,
+      "received_tickets_at_cutoff": [
+        "q"
+      ]
+    }
+  },
+  "handoffs": [
+    {
+      "point": "EAST#1",
+      "kind": "issue",
+      "ticket": "p",
+      "route": "EAST->WEST",
+      "value": 4,
+      "manifest_sha256": "dcf30b81c207da24478ad4c2199910391369da4e7a4c1478fb151f7792bbd15e",
+      "closed": false
+    },
+    {
+      "point": "EAST#2",
+      "kind": "issue",
+      "ticket": "q",
+      "route": "EAST->WEST",
+      "value": 3,
+      "manifest_sha256": "2d3aaa173910804a86be08e8cf437154a52b906cba3501d0f266161383ccf216",
+      "closed": true
+    }
+  ]
+}

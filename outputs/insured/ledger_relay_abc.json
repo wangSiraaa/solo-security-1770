@@ -1,0 +1,130 @@
+{
+  "case": "relay_abc",
+  "stations": {
+    "A": [
+      {
+        "station": "A",
+        "seq": 1,
+        "kind": "issue",
+        "ticket": "r1",
+        "other_station": "B",
+        "value": 5,
+        "summary": "接力票 r1",
+        "manifest_sha256": "b8cab2e77e72e28f3adc8081165923af97ac3ba07fe350220c18b84e5ad353fc",
+        "late_appended": false
+      },
+      {
+        "station": "A",
+        "seq": 2,
+        "kind": "issue",
+        "ticket": "r2",
+        "other_station": "B",
+        "value": 10,
+        "summary": "接力票 r2",
+        "manifest_sha256": "96f7b9d63eea5c84de33e48f8e459723d0ae7b062c4fe815cc2bb4bdb03c818a",
+        "late_appended": false
+      }
+    ],
+    "B": [
+      {
+        "station": "B",
+        "seq": 1,
+        "kind": "misc",
+        "note": "窗口递目录并当面验件（非保价票业务，占连续序号）",
+        "late_appended": false
+      },
+      {
+        "station": "B",
+        "seq": 2,
+        "kind": "receive",
+        "ticket": "r2",
+        "other_station": "A",
+        "value": 10,
+        "src_event": "A#2",
+        "late_appended": false
+      },
+      {
+        "station": "B",
+        "seq": 3,
+        "kind": "forward",
+        "ticket": "r2",
+        "other_station": "C",
+        "value": 10,
+        "summary": "接力票 r2",
+        "manifest_sha256": "96f7b9d63eea5c84de33e48f8e459723d0ae7b062c4fe815cc2bb4bdb03c818a",
+        "based_on_receipt": "B#2",
+        "late_appended": false
+      },
+      {
+        "station": "B",
+        "seq": 4,
+        "kind": "receive",
+        "ticket": "r1",
+        "other_station": "A",
+        "value": 5,
+        "src_event": "A#1",
+        "late_appended": false
+      },
+      {
+        "station": "B",
+        "seq": 5,
+        "kind": "forward",
+        "ticket": "r1",
+        "other_station": "C",
+        "value": 5,
+        "summary": "接力票 r1",
+        "manifest_sha256": "b8cab2e77e72e28f3adc8081165923af97ac3ba07fe350220c18b84e5ad353fc",
+        "based_on_receipt": "B#4",
+        "late_appended": false
+      }
+    ],
+    "C": [
+      {
+        "station": "C",
+        "seq": 1,
+        "kind": "receive",
+        "ticket": "r1",
+        "other_station": "B",
+        "value": 5,
+        "src_event": "B#5",
+        "late_appended": false
+      }
+    ]
+  },
+  "frame_evidence": {
+    "B#2": {
+      "point": "B#2",
+      "ticket": "r2",
+      "route": "A->B",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 3,
+      "crc_failures": 0,
+      "retransmissions": 0,
+      "valid": true
+    },
+    "B#4": {
+      "point": "B#4",
+      "ticket": "r1",
+      "route": "A->B",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 3,
+      "crc_failures": 1,
+      "retransmissions": 1,
+      "valid": true
+    },
+    "C#1": {
+      "point": "C#1",
+      "ticket": "r1",
+      "route": "B->C",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 3,
+      "crc_failures": 1,
+      "retransmissions": 1,
+      "valid": true
+    }
+  },
+  "late_appended": []
+}

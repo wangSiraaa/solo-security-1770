@@ -1,0 +1,58 @@
+{
+  "case": "east_west_p_first",
+  "stations": [
+    "EAST",
+    "WEST"
+  ],
+  "issue_order": [
+    "p",
+    "q"
+  ],
+  "parcels": [
+    {
+      "ticket": "p",
+      "value": 4,
+      "summary": "东站保价票 p",
+      "hops": [
+        {
+          "src": "EAST",
+          "dst": "WEST",
+          "loss_seqs": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ticket": "q",
+      "value": 3,
+      "summary": "东站保价票 q",
+      "hops": [
+        {
+          "src": "EAST",
+          "dst": "WEST",
+          "loss_seqs": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "named_points": [
+    "EAST#2",
+    "WEST#1"
+  ],
+  "late": [
+    {
+      "station": "WEST",
+      "kind": "misc",
+      "note": "晚到本地记录：窗口补登（不进本期闭账）"
+    }
+  ],
+  "policies": {
+    "EAST->WEST": {
+      "limit": 3,
+      "valid": true
+    }
+  }
+}

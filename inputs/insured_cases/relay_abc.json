@@ -1,0 +1,68 @@
+{
+  "case": "relay_abc",
+  "stations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "misc": [
+    {
+      "station": "B",
+      "note": "窗口递目录并当面验件（非保价票业务，占连续序号）"
+    }
+  ],
+  "parcels": [
+    {
+      "ticket": "r1",
+      "value": 5,
+      "summary": "接力票 r1",
+      "hops": [
+        {
+          "src": "A",
+          "dst": "B",
+          "loss_seqs": [
+            0
+          ],
+          "order": 2
+        },
+        {
+          "src": "B",
+          "dst": "C",
+          "loss_seqs": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ticket": "r2",
+      "value": 10,
+      "summary": "接力票 r2",
+      "hops": [
+        {
+          "src": "A",
+          "dst": "B",
+          "order": 1
+        },
+        {
+          "src": "B",
+          "dst": "C",
+          "delivered": false
+        }
+      ]
+    }
+  ],
+  "named_points": [
+    "C#1"
+  ],
+  "policies": {
+    "A->B": {
+      "limit": 20,
+      "valid": true
+    },
+    "B->C": {
+      "limit": 8,
+      "valid": true
+    }
+  }
+}

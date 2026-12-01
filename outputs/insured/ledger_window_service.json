@@ -1,0 +1,58 @@
+{
+  "case": "window_service",
+  "stations": {
+    "X": [
+      {
+        "station": "X",
+        "seq": 1,
+        "kind": "misc",
+        "note": "窗口递交目录页（原有业务）",
+        "late_appended": false
+      },
+      {
+        "station": "X",
+        "seq": 2,
+        "kind": "issue",
+        "ticket": "w1",
+        "other_station": "Y",
+        "value": 2,
+        "summary": "窗口并行保价票 w1",
+        "manifest_sha256": "097a163719f675f902415c3af4b963b9d9c33a5dceafd173a819acec514933c7",
+        "late_appended": false
+      }
+    ],
+    "Y": [
+      {
+        "station": "Y",
+        "seq": 1,
+        "kind": "misc",
+        "note": "窗口验件并回执（原有业务）",
+        "late_appended": false
+      },
+      {
+        "station": "Y",
+        "seq": 2,
+        "kind": "receive",
+        "ticket": "w1",
+        "other_station": "X",
+        "value": 2,
+        "src_event": "X#2",
+        "late_appended": false
+      }
+    ]
+  },
+  "frame_evidence": {
+    "Y#2": {
+      "point": "Y#2",
+      "ticket": "w1",
+      "route": "X->Y",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 4,
+      "crc_failures": 1,
+      "retransmissions": 1,
+      "valid": true
+    }
+  },
+  "late_appended": []
+}

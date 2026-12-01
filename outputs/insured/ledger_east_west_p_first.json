@@ -1,0 +1,85 @@
+{
+  "case": "east_west_p_first",
+  "stations": {
+    "EAST": [
+      {
+        "station": "EAST",
+        "seq": 1,
+        "kind": "issue",
+        "ticket": "p",
+        "other_station": "WEST",
+        "value": 4,
+        "summary": "东站保价票 p",
+        "manifest_sha256": "dcf30b81c207da24478ad4c2199910391369da4e7a4c1478fb151f7792bbd15e",
+        "late_appended": false
+      },
+      {
+        "station": "EAST",
+        "seq": 2,
+        "kind": "issue",
+        "ticket": "q",
+        "other_station": "WEST",
+        "value": 3,
+        "summary": "东站保价票 q",
+        "manifest_sha256": "2d3aaa173910804a86be08e8cf437154a52b906cba3501d0f266161383ccf216",
+        "late_appended": false
+      }
+    ],
+    "WEST": [
+      {
+        "station": "WEST",
+        "seq": 1,
+        "kind": "receive",
+        "ticket": "p",
+        "other_station": "EAST",
+        "value": 4,
+        "src_event": "EAST#1",
+        "late_appended": false
+      },
+      {
+        "station": "WEST",
+        "seq": 2,
+        "kind": "receive",
+        "ticket": "q",
+        "other_station": "EAST",
+        "value": 3,
+        "src_event": "EAST#2",
+        "late_appended": false
+      },
+      {
+        "station": "WEST",
+        "seq": 3,
+        "kind": "misc",
+        "note": "晚到本地记录：窗口补登（不进本期闭账）",
+        "late_appended": true
+      }
+    ]
+  },
+  "frame_evidence": {
+    "WEST#1": {
+      "point": "WEST#1",
+      "ticket": "p",
+      "route": "EAST->WEST",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 4,
+      "crc_failures": 1,
+      "retransmissions": 1,
+      "valid": true
+    },
+    "WEST#2": {
+      "point": "WEST#2",
+      "ticket": "q",
+      "route": "EAST->WEST",
+      "reassembled": true,
+      "manifest_verified": true,
+      "fragment_count": 4,
+      "crc_failures": 1,
+      "retransmissions": 1,
+      "valid": true
+    }
+  },
+  "late_appended": [
+    "WEST#3"
+  ]
+}

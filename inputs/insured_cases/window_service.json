@@ -1,0 +1,42 @@
+{
+  "case": "window_service",
+  "stations": [
+    "X",
+    "Y"
+  ],
+  "misc": [
+    {
+      "station": "X",
+      "note": "窗口递交目录页（原有业务）"
+    },
+    {
+      "station": "Y",
+      "note": "窗口验件并回执（原有业务）"
+    }
+  ],
+  "parcels": [
+    {
+      "ticket": "w1",
+      "value": 2,
+      "summary": "窗口并行保价票 w1",
+      "hops": [
+        {
+          "src": "X",
+          "dst": "Y",
+          "loss_seqs": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "named_points": [
+    "Y#2"
+  ],
+  "policies": {
+    "X->Y": {
+      "limit": 5,
+      "valid": true
+    }
+  }
+}

@@ -28,5 +28,13 @@ echo "== 4/4 端到端回归断言 =="
 python3 tests/test_end_to_end.py
 
 echo
+echo "== 5/5 馆际保价票盘点（光路教具复用：CRC 重组 + 清单核验） =="
+python3 tools/build_insured_cases.py
+python3 src/insured/run_insured_audit.py
+python3 tests/test_insured_audit.py
+
+echo
 echo "全部完成。产物见 outputs/ ："
 ls -1 outputs/
+echo "保价票盘点产物见 outputs/insured/ ："
+ls -1 outputs/insured/

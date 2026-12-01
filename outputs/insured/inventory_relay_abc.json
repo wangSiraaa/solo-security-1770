@@ -1,0 +1,126 @@
+{
+  "case": "relay_abc",
+  "named_points": [
+    "C#1"
+  ],
+  "included_points": [
+    "A#1",
+    "A#2",
+    "B#1",
+    "B#2",
+    "B#3",
+    "B#4",
+    "B#5",
+    "C#1"
+  ],
+  "cutoff_by_station": {
+    "A": 2,
+    "B": 5,
+    "C": 1
+  },
+  "clean": true,
+  "pending": [],
+  "in_transit": [
+    {
+      "ticket": "r2",
+      "route": "B->C",
+      "value": 10,
+      "summary": "接力票 r2",
+      "manifest_sha256": "96f7b9d63eea5c84de33e48f8e459723d0ae7b062c4fe815cc2bb4bdb03c818a",
+      "credential_chain": [
+        "A#2",
+        "B#3"
+      ],
+      "issue_credential": "A#2",
+      "open_handoff": "B#3"
+    }
+  ],
+  "verified_receipts": [
+    {
+      "point": "B#2",
+      "ticket": "r2",
+      "route": "A->B",
+      "src_event": "A#2",
+      "retransmissions": 0,
+      "fragment_count": 3
+    },
+    {
+      "point": "B#4",
+      "ticket": "r1",
+      "route": "A->B",
+      "src_event": "A#1",
+      "retransmissions": 1,
+      "fragment_count": 3
+    },
+    {
+      "point": "C#1",
+      "ticket": "r1",
+      "route": "B->C",
+      "src_event": "B#5",
+      "retransmissions": 1,
+      "fragment_count": 3
+    }
+  ],
+  "verified_prefix_by_route": {
+    "A->B": {
+      "prefix_len": 2,
+      "verified_tickets": [
+        "r1",
+        "r2"
+      ],
+      "next_expected_ticket": null,
+      "route_handoff_count": 2,
+      "received_tickets_at_cutoff": [
+        "r2",
+        "r1"
+      ]
+    },
+    "B->C": {
+      "prefix_len": 0,
+      "verified_tickets": [],
+      "next_expected_ticket": "r2",
+      "route_handoff_count": 2,
+      "received_tickets_at_cutoff": [
+        "r1"
+      ]
+    }
+  },
+  "handoffs": [
+    {
+      "point": "A#1",
+      "kind": "issue",
+      "ticket": "r1",
+      "route": "A->B",
+      "value": 5,
+      "manifest_sha256": "b8cab2e77e72e28f3adc8081165923af97ac3ba07fe350220c18b84e5ad353fc",
+      "closed": true
+    },
+    {
+      "point": "A#2",
+      "kind": "issue",
+      "ticket": "r2",
+      "route": "A->B",
+      "value": 10,
+      "manifest_sha256": "96f7b9d63eea5c84de33e48f8e459723d0ae7b062c4fe815cc2bb4bdb03c818a",
+      "closed": true
+    },
+    {
+      "point": "B#3",
+      "kind": "forward",
+      "ticket": "r2",
+      "route": "B->C",
+      "value": 10,
+      "manifest_sha256": "96f7b9d63eea5c84de33e48f8e459723d0ae7b062c4fe815cc2bb4bdb03c818a",
+      "closed": false
+    },
+    {
+      "point": "B#5",
+      "kind": "forward",
+      "ticket": "r1",
+      "route": "B->C",
+      "value": 5,
+      "manifest_sha256": "b8cab2e77e72e28f3adc8081165923af97ac3ba07fe350220c18b84e5ad353fc",
+      "closed": true
+    }
+  ]
+}
